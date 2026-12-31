@@ -1,16 +1,17 @@
 import os
 import re
+import asyncio
+from aiohttp import web
 from aiogram import Bot, Dispatcher, types
 from aiogram.dispatcher import FSMContext
 from aiogram.dispatcher.filters.state import State, StatesGroup
 from aiogram.contrib.fsm_storage.memory import MemoryStorage
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 
-TOKEN = os.getenv("TOKEN","9058578193:AAHp4elapOj2mKB5TekVsI4oZ1LoLOwfyj0")
+TOKEN = os.getenv("TOKEN", "ВСТАВЬ_СЮДА_ТОКЕН")
 bot = Bot(token=TOKEN)
 dp = Dispatcher(bot, storage=MemoryStorage())
 
-# Здесь храним данные офферов: {id_жертвы: {"gift": ..., "amount": ...}}
 OFFERS = {}
 
 class OfferForm(StatesGroup):
@@ -162,6 +163,16 @@ async def accept(call: types.CallbackQuery):
 async def decline(call: types.CallbackQuery):
     await call.message.edit_text("❌ Предложение отклонено.")
 
+async def start_web():
+    app = web.Application()
+    app.router.add_get("/", lambda r: web.Response(text="OK"))
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, "0.0.0.0", int(os.environ.get("PORT", 8080)))
+    await site.start()
+
 if __name__ == "__main__":
     from aiogram import executor
+    loop = asyncio.get_event_loop()
+    loop.create_task(start_web())
     executor.start_polling(dp, skip_updates=True)
