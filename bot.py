@@ -8,7 +8,7 @@ from aiogram.dispatcher.filters.state import State, StatesGroup
 from aiogram.contrib.fsm_storage.memory import MemoryStorage
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 
-TOKEN = os.getenv("TOKEN", "ВСТАВЬ_СЮДА_ТОКЕН")
+TOKEN = os.getenv("TOKEN","9058578193:AAHp4elapOj2mKB5TekVsI4oZ1LoLOwfyj0")
 bot = Bot(token=TOKEN)
 dp = Dispatcher(bot, storage=MemoryStorage())
 
